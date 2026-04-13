@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-glow glow-1" aria-hidden="true"></div>
+  <div class="background-glow glow-2" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <p class="eyebrow">Project Workflow</p>
+    <h1>Kanban Board</h1>
+    <p class="subtitle">Track work with drag-and-drop cards, filters, deadlines, and dark mode.</p>
+
+    <div class="toolbar" aria-label="Board filters and controls">
+      <label class="field search-field">
+        <span class="sr-only">Search tasks</span>
+        <input id="searchInput" type="search" placeholder="Search tasks or assignees" />
+      </label>
+
+      <label class="field">
+        <span class="sr-only">Filter by priority</span>
+        <select id="priorityFilter">
+          <option value="all">All Priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="sr-only">Filter by due date</span>
+        <input id="dueFilter" type="date" />
+      </label>
+
+      <button id="addTrendingTasks" class="ghost-btn" type="button">Add Trending Problems</button>
+      <button id="undoAction" class="ghost-btn" type="button">Undo</button>
+      <button id="redoAction" class="ghost-btn" type="button">Redo</button>
+      <button id="clearFilters" class="ghost-btn" type="button">Clear</button>
+      <button id="themeToggle" class="ghost-btn" type="button" aria-pressed="false">Dark Mode</button>
+    </div>
+
+    <section class="analytics" aria-label="Board analytics">
+      <article class="stat-card">
+        <p>Total Tasks</p>
+        <strong id="statTotal">0</strong>
+      </article>
+      <article class="stat-card">
+        <p>Completion Rate</p>
+        <strong id="statCompletion">0%</strong>
+      </article>
+      <article class="stat-card">
+        <p>Overdue Open</p>
+        <strong id="statOverdue">0</strong>
+      </article>
+      <article class="stat-card">
+        <p>High Priority</p>
+        <strong id="statHigh">0</strong>
+      </article>
+    </section>
+
+    <p id="wipNotice" class="wip-notice" role="status" aria-live="polite"></p>
+  </header>
+
+  <main class="board" id="board" aria-label="Kanban board">
+    <section class="column" data-column="todo" aria-labelledby="todo-title">
+      <div class="column-top">
+        <div class="column-heading">
+          <h2 id="todo-title">To Do</h2>
+          <span class="badge" data-count-for="todo">0</span>
+        </div>
+        <button class="add-btn" type="button" data-open-modal="todo">Add Task</button>
+      </div>
+      <div class="task-list" data-column="todo"></div>
+    </section>
+
+    <section class="column" data-column="inprogress" aria-labelledby="inprogress-title">
+      <div class="column-top">
+        <div class="column-heading">
+          <h2 id="inprogress-title">In Progress</h2>
+          <span class="badge" data-count-for="inprogress">0</span>
+        </div>
+        <button class="add-btn" type="button" data-open-modal="inprogress">Add Task</button>
+      </div>
+      <div class="task-list" data-column="inprogress"></div>
+    </section>
+
+    <section class="column" data-column="done" aria-labelledby="done-title">
+      <div class="column-top">
+        <div class="column-heading">
+          <h2 id="done-title">Done</h2>
+          <span class="badge" data-count-for="done">0</span>
+        </div>
+        <button class="add-btn" type="button" data-open-modal="done">Add Task</button>
+      </div>
+      <div class="task-list" data-column="done"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <h3 id="modalTitle">Add Task</h3>
+        <button class="icon-btn" id="closeModal" type="button" aria-label="Close">x</button>
+      </div>
+
+      <form id="taskForm" class="modal-form">
+        <input id="taskId" type="hidden" name="taskId" />
+
+        <label>
+          Title
+          <input id="taskTitle" name="title" type="text" maxlength="120" required />
+        </label>
+
+        <label>
+          Priority
+          <select id="taskPriority" name="priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+
+        <label>
+          Due Date
+          <input id="taskDueDate" name="dueDate" type="date" required />
+        </label>
+
+        <label>
+          Assigned User
+          <input id="taskAssignee" name="assignee" type="text" maxlength="60" placeholder="Name" required />
+        </label>
+
+        <label>
+          Column
+          <select id="taskColumn" name="column" disabled>
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <p class="help-text">Column is assigned automatically from priority: High -> In Progress, Medium -> To Do, Low -> Done.</p>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelModal">Cancel</button>
+          <button type="submit" class="solid-btn" id="saveTask">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
